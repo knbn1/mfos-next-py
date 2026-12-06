@@ -21,15 +21,18 @@ def tryauth():
 def gencmd():
     out = input("Output file (default: commands.txt): ")
     print("")
-    try:
-        import cmdgen
-        if os.path.exists("auth.yes"):
-            os.remove("auth.yes")
-        auth()
-        if os.path.exists("auth.yes"):
-            cmdgen.gencmd(out)
-            os.remove("auth.yes")
-        else:
-            print("Could not generate command list.")
-    except FileNotFoundError:
-        print("cmdgen.py not found!")
+    if out == '':
+        print("Please specify a file to save to.")
+    else:
+        try:
+            import cmdgen
+            if os.path.exists("auth.yes"):
+                os.remove("auth.yes")
+            auth()
+            if os.path.exists("auth.yes"):
+                cmdgen.gencmd(out)
+                os.remove("auth.yes")
+            else:
+                print("Could not generate command list.")
+        except FileNotFoundError:
+            print("cmdgen.py not found!")
