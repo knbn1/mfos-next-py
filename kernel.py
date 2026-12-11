@@ -21,7 +21,7 @@ mfos_modules = ["core", "fsutils", "devtools", "compact", "proctector"]
 
 print("\n[bootloader] INFO: running on platform", os.name)
 print("[bootloader] INFO: python", sys.version)
-print("\n[bootloader] INFO: loading bundled kernel into memory...")
+print("\n[bootloader] INFO: loading bundled kernel into memory...\n")
 
 # print version
 
@@ -33,13 +33,14 @@ print("\n[kernel] INFO: begin boot process stage 1\n")
 for mod in mfos_modules:
     try:
         globals()[mod] = import_module(mod)
-        print("[kmodsinit] INFO: loading sysmodule", mod)
     except FileNotFoundError:
         print(f"[kmodsinit] ERROR: could not find sysmodule {mod}")
         exit()
     except Exception as error:
         print(f"[kmodsinit] ERROR: failed to load sysmodule {mod}: {error}")
         exit()
+    else:
+        print("[kmodsinit] INFO: loaded sysmodule", mod)
 
 ''''
 get command list from file commands.txt with pickle
