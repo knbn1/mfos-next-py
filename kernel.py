@@ -16,7 +16,7 @@ from pickle import load
 
 # set variables
 
-mfosVer = "2026.11.28-py"
+mfosVer = "2026.12.11-py"
 mfos_modules = ["core", "fsutils", "devtools", "compact", "proctector"]
 
 print("\n[bootloader] INFO: running on platform", os.name)
