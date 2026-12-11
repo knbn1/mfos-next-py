@@ -4,16 +4,17 @@ import os
 import shutil
 from compact import unhandledException
 from compact import noPermission
+from compact import invalidPath
 
 homedir = os.getcwd()
 
 def cd(directory):
     try:
         os.chdir(directory)
-    #except FileNotFoundError:
-    #    print(f"Directory {directory} invalid!")
+    except FileNotFoundError:
+        invalidPath(directory)
     except Exception as error:
-        unhandledException(f"Could not change current directory to {directory}!", error)
+        unhandledException(f"Could not change current directory to '{directory}'!", error)
     else:
         print("Current working directory:", os.getcwd())
 
@@ -26,37 +27,37 @@ def rm(rm):
     try:
         os.remove(rm)
     except FileNotFoundError:
-        print(f"File {rm} not found!")
+        invalidPath(rm)
     except PermissionError:
         noPermission()
     except IsADirectoryError:
         try:
             shutil.rmtree(rm)
         except FileNotFoundError:
-            print(f"Directory {rm} not found!")
+            invalidPath(rm)
         except PermissionError:
             noPermission()
         except Exception as error:
-            unhandledException(f"Failed to delete path {rm}!", error)
+            unhandledException(f"Failed to delete path '{rm}'!", error)
         else:
-            print(f"Deleted directory {rm}")
+            print(f"Deleted directory '{rm}'")
     except Exception as error:
-        unhandledException(f"Failed to delete file {rm}!", error)
+        unhandledException(f"Failed to delete file '{rm}'!", error)
     else:
-        print(f"Deleted file {rm}")
+        print(f"Deleted file '{rm}'")
 
 def mkdir(mkdirs):
     if os.path.exists(mkdirs):
-        print(f"Directory {mkdirs} already exists!")
+        print(f"Directory '{mkdirs}' already exists!")
     else:
         try:
             os.makedirs(mkdirs)
         except PermissionError:
             noPermission()
         except Exception as error:
-            unhandledException(f"Failed to create path {mkdirs}!", error)
+            unhandledException(f"Failed to create path '{mkdirs}'!", error)
         else:
-            print(f"Created path {mkdirs}")
+            print(f"Created path '{mkdirs}'")
 
 def home():
     try:
@@ -65,7 +66,7 @@ def home():
         print("Home directory does not exist!")
         print("Seriously though, what have you done?!")
     except Exception as error:
-        unhandledException(f"Failed to change working directory to home directory!", error)
+        unhandledException(f"Failed to change current working directory to home directory!", error)
     else:
         print("Back to home directory:\n")
         print(os.getcwd())
@@ -78,29 +79,36 @@ def rename(oldname, newname):
     try:
         os.rename(oldname, newname)
     except FileNotFoundError:
-        print("Target not found!")
+        invalidPath(oldname)
     except PermissionError:
         noPermission()
     except Exception as error:
-        unhandledException(f"Failed to rename {oldname}!", error)
+        unhandledException(f"Failed to rename '{oldname}'!", error)
     else:
-        print(f"Renamed {oldname} to {newname}")
+        print(f"Renamed '{oldname}' to '{newname}'")
 
 def copy(type, source, destination):
-    if type == "directory":
-        if os.path.exists(source) and not os.path.exists(destination):
-            shutil.copytree(source, destination, symlinks=False)
-            print(f"Copied directory {source} to {destination}")
-        else:
-            print(f"Directory {destination} already exists!")
-    elif type == "file":
-        if os.path.exists(source) and not os.path.exists(destination):
-            shutil.copy(source, destination, follow_symlinks=False)
-            print(f"Copied file {source} to {destination}")
-        else:
-            print(f"File {destination} already exists!")
+    if not os.path.exists(source):
+        invalidPath(source)
+    elif os.path.exists(destination):
+        print(f"Path '{destination}' already exists!")
     else:
-        print("Please specify a type to copy: file or folder")
+        if type == "directory":
+            try:
+                shutil.copytree(source, destination, symlinks=False)
+            except PermissionError:
+                noPermission()
+            else:
+                print(f"Copied directory '{source}' to '{destination}'")
+        elif type == "file":
+            try:
+                shutil.copy(source, destination, follow_symlinks=False)
+            except PermissionError:
+                noPermission()
+            else:
+                print(f"Copied file '{source}' to '{destination}'")
+        else:
+            print("Please specify a type to copy: file or folder")
 
 def extract(file, destination):
     try:
@@ -108,10 +116,10 @@ def extract(file, destination):
     except PermissionError:
         noPermission()
     except FileNotFoundError:
-        print("Target zip file not found!")
+        invalidPath(file)
     except shutil.ReadError:
         print("Could not read archive! Is it in the correct .zip format?")
     except Exception as error:
-        unhandledException(f"Failed to extract {file} to {destination}!", error)
+        unhandledException(f"Failed to extract '{file}' to '{destination}'!", error)
     else:
-        print(f"Extracted contents of {file} to {destination}")
+        print(f"Extracted contents of '{file}' to '{destination}'")
