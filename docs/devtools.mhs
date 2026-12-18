@@ -1,4 +1,4 @@
 Developer Tools:
 
 tryauth: Trigger proctector
-gencmd: Generate a new commands list
+gencmd [file]: Generate a new commands list

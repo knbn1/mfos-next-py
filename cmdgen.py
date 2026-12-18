@@ -31,6 +31,7 @@ commands = {
     "mkdir": fsutils.mkdir,
     "home": fsutils.home,
     "back": fsutils.back,
+    "pwd": fsutils.pwd,
     "cd": fsutils.cd,
     "rename": fsutils.rename,
     "copy": fsutils.copy,
@@ -52,13 +53,18 @@ def gencmd(output):
     else:
         print("Generated new commands list as", output)
 
-try:
-    arg = argv[1]
+'''
+here we force it to standalone mode if argv[0] (the script filename) is cmdgen.py
+there are probably better ways of doing this but it works
+'''
+if argv[0] == "cmdgen.py":
     print("\nRunning in standalone mode.\n")
-except IndexError:
-    print("\nPlease specify a file to save to.")
-    exit()
-except Exception as error:
-    unhandledException(f"Unknown error:", error)
-else:
-    gencmd(arg)
+    try:
+        output = argv[1]
+    except IndexError:
+        print("\nPlease specify a file to save to.")
+        exit()
+    except Exception as error:
+        unhandledException(f"Unknown error:", error)
+    else:
+        gencmd(output)

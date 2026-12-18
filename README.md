@@ -19,7 +19,11 @@ Also I've started to take Python classes at school and this sounds like a good p
 
 ## Progress Report
 
-### What has been implemented:
+### Additions to the Python port
+
+- Several commands in `fsutils`: `extract`, `pwd`
+
+### What has been ported:
 
 - Most of the kernel (all of `cmd.mcm`'s functions are now integrated into `kernel.py`) 
 - Core utilities (`core.mcm`) as `core.py`, this includes commands such as `about`, `clock` and `shutdown`
@@ -36,12 +40,12 @@ Also I've started to take Python classes at school and this sounds like a good p
 - ~~Implement loading/reading help sections~~
 - ~~Implement `proctector.mcm`~~
 
-### What may not be implemented:
+### What may not be ported:
 
 - Functions for user creation, deletion and switching (`userspace.mcm`): Not really necessary.
 - Logging and command history functions: Too much work, and will likely bloat the OS. Exception handling is more than enough.
 
-### What will absolutely not be implemented:
+### What will absolutely not be ported:
 
 - Devices (memory sectors, neopkg cache, etc): No longer needed as we are executing the scripts directly.
 - MicroflashOS Next Package Manager (`neopkg.mcm`) and by extension all packages in the [mfos-next-packages repository](https://github.com/knbn1/mfos-next-packages): We'll rebuild package management from the ground up.

@@ -18,21 +18,19 @@ def tryauth():
     except FileNotFoundError:
         print("Proctector module not found!")
 
-def gencmd():
-    out = input("Output file (default: commands.txt): ")
-    print("")
-    if out == '':
+def gencmd(output):
+    if output == '':
         print("Please specify a file to save to.")
     else:
         try:
-            import cmdgen
+            from cmdgen import gencmd
             if os.path.exists("auth.yes"):
                 os.remove("auth.yes")
             auth()
             if os.path.exists("auth.yes"):
-                cmdgen.gencmd(out)
+                gencmd(output)
                 os.remove("auth.yes")
             else:
-                print("Could not generate command list.")
+                print("Failed to authenticate.\nCould not generate command list.")
         except FileNotFoundError:
             print("cmdgen.py not found!")

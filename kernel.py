@@ -1,12 +1,12 @@
 '''
 not so ugly port of mfos-next from batch to python
-
 by knbnoob1
 
+https://github.co/knbn1/mfos-next-py
 original mfos-next: https://github.com/knbn1/mfos-next
 '''
 
-print("\n[bootloader] INFO: begin boot process stage 0")
+print("[bootloader] INFO: begin boot process stage 0")
 
 import os
 import sys
@@ -16,12 +16,13 @@ from pickle import load
 
 # set variables
 
-mfosVer = "2026.12.11-py"
+mfosVer = "2026.12.18-py"
 mfos_modules = ["core", "fsutils", "devtools", "compact", "proctector"]
 
-print("\n[bootloader] INFO: running on platform", os.name)
+print("[bootloader] INFO: kernel filename", sys.argv[0])
+print("[bootloader] INFO: running on platform", os.name)
 print("[bootloader] INFO: python", sys.version)
-print("\n[bootloader] INFO: loading bundled kernel into memory...\n")
+print("[bootloader] INFO: loading bundled kernel into memory...")
 
 # print version
 
@@ -29,7 +30,7 @@ print(f"[kernel] INFO: hello world, my version is {mfosVer}")
 
 # load modules
 
-print("\n[kernel] INFO: begin boot process stage 1\n")
+print("[kernel] INFO: begin boot process stage 1")
 for mod in mfos_modules:
     try:
         globals()[mod] = import_module(mod)
@@ -48,7 +49,7 @@ todo: replace with json encoding for human readable data
 for now you can generate a commands.txt with the included cmdgen.py
 '''
 
-print("\n[kernel] INFO: begin boot process stage 2\n")
+print("[kernel] INFO: begin boot process stage 2")
 
 try:
     with open("commands.txt", "rb") as file:
@@ -62,11 +63,11 @@ except Exception as error:
 else:
     print("[kcmdinit] INFO: loaded command list file 'commands.txt'")
 
-print("\n[kernel] INFO: boot process completed\n")
+print("[kernel] INFO: boot process completed")
 
 # an motd would go well here
 
-print("Welcome to MicroflashOS Next - Ported to Python!\n")
+print("\nWelcome to MicroflashOS Next - Ported to Python!\n")
 print("Available commands:", len(commands))
 print("Modules loaded:", len(mfos_modules))
 

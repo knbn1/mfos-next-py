@@ -9,11 +9,11 @@ def auth():
         ans = int(input(f"\nSolve the equation to authenticate: {a} + {b} = "))
     except ValueError:
         print("\nInvalid input.")
-        print("\nCould not authenticate, operation was cancelled.")
+        print("\nCouldn't authenticate, operation was cancelled.")
     else:
         if ans == a + b:
-            print("\nCorrect!\n")
+            print("\nAuthenticated!\n")
             with open ("auth.yes", "w") as key:
-                print(f"Authenticated: {datetime.datetime.now()}", file=key)
+                print(f"Authentication time: {datetime.datetime.now()}", file=key)
         else:
             print("\nIncorrect answer!\nCould not authenticate, operation cancelled.\n")

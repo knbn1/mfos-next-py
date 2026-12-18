@@ -8,6 +8,12 @@ from compact import invalidPath
 
 homedir = os.getcwd()
 
+def pwd():
+    try:
+        print(os.getcwd())
+    except Exception as error:
+        unhandledException(f"Could not print working directory!", error)
+
 def cd(directory):
     try:
         os.chdir(directory)
@@ -30,6 +36,7 @@ def rm(rm):
         invalidPath(rm)
     except PermissionError:
         noPermission()
+    # this part runs when the target a directory
     except IsADirectoryError:
         try:
             shutil.rmtree(rm)
