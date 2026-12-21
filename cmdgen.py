@@ -25,6 +25,7 @@ commands = {
     "shutdown": core.shutdown,
     "help": core.help,
     "clear": core.clear,
+    "hostcmd": core.hostcmd,
     # fsutils sysmodule
     "list": fsutils.list,
     "rm": fsutils.rm,

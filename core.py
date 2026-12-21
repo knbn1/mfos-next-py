@@ -45,3 +45,8 @@ def clear():
 def shutdown():
     print("Shutting down...")
     exit()
+
+def hostcmd(command):
+    args = input("Arguments to pass: ")
+    print("\nTo return to MicroflashOS either Ctrl+C or type 'exit'\n")
+    os.system(f"cmd {command} {args}" if os.name == 'nt' else f"sh -c '{command} {args}'")
