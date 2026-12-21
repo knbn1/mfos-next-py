@@ -5,7 +5,7 @@ import socket
 import datetime
 from compact import unhandledException
 
-mfosVer = "2026.12.18-py"
+mfosVer = "2026.12.21-py"
 sections = ["core", "fsutils", "devtools"]
 helpdir = f"{os.getcwd()}/docs"
 user = os.getlogin()
@@ -15,7 +15,7 @@ hostname = socket.gethostname()
 def help():
     count_section = 0
     if not os.path.exists(helpdir):
-        print("Help section directory does not exist!\nRedownload MicroflashOS Next and try again.")
+        print("Help section directory does not exist!\nPlease make sure you have extracted all files.")
     else:
         for section in sections:
             try:

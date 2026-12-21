@@ -2,7 +2,7 @@
 not so ugly port of mfos-next from batch to python
 by knbnoob1
 
-https://github.co/knbn1/mfos-next-py
+https://github.com/knbn1/mfos-next-py
 original mfos-next: https://github.com/knbn1/mfos-next
 '''
 
@@ -16,12 +16,12 @@ from pickle import load
 
 # set variables
 
-mfosVer = "2026.12.18-py"
+mfosVer = "2026.12.21-py"
 mfos_modules = ["core", "fsutils", "devtools", "compact", "proctector"]
 
-print("[bootloader] INFO: kernel filename", sys.argv[0])
-print("[bootloader] INFO: running on platform", os.name)
-print("[bootloader] INFO: python", sys.version)
+print("[bootloader] INFO: kernel filename:", sys.argv[0])
+print("[bootloader] INFO: running on platform:", os.name)
+print("[bootloader] INFO: python version:", sys.version)
 print("[bootloader] INFO: loading bundled kernel into memory...")
 
 # print version
