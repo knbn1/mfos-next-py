@@ -67,18 +67,24 @@ else:
 
 print("[kernel] INFO: boot process completed")
 
-# an motd would go well here
+# save an motd to motd.txt
 
-print("\nWelcome to MicroflashOS Next - Ported to Python!\n")
-print("Available commands:", len(commands))
-print("Modules loaded:", len(mfos_modules))
-print("\nCtrl + C any time to terminate the current process.")
+try:
+    with open("motd.txt", "r") as file:
+        print("[kcmdinit] INFO: found motd.txt file, displaying...\n")
+        print(file.read().rstrip())
+except FileNotFoundError:
+    print("\nWelcome to MicroflashOS Next - Ported to Python!\n")
+    print("Available commands:", len(commands))
+    print("Modules loaded:", len(mfos_modules))
+    print("\nCtrl + C any time to terminate the current process.")
 
 # command parser (apologies for the indents...)
 
 try:
     while True:
-        user_input = input(f"\n{os.getlogin()}@{gethostname()}: ")
+        print(f"\n┌─[{os.getlogin()}@{gethostname()}] - [{os.getcwd()}]")
+        user_input = input("└─[$] ")
         if user_input == "":
             print("\nInvalid command.")
         else:
@@ -92,8 +98,8 @@ try:
                 except TypeError as error:
                     print("A TypeError exception has occured.\nMaybe you haven't specified an argument?\n")
                     print(error)
-               # except Exception as error:
-               #     unhandledException(f"Could not execute command {command}!", error)
+                except Exception as error:
+                    unhandledException(f"Could not execute command {command}!", error)
                 except KeyboardInterrupt:
                     interrupt(command)
             else:
