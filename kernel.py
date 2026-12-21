@@ -18,7 +18,7 @@ from compact import interrupt
 
 # set variables
 
-mfosVer = "2026.12.21-py"
+mfosVer = "2026.12.22-py"
 mfos_modules = ["core", "fsutils", "devtools", "compact", "proctector"]
 
 print("[bootloader] INFO: kernel filename:", sys.argv[0])

@@ -1,11 +1,11 @@
-# mfos-next-py core sysmodule
+# mfos-next-py core utilities sysmodule
 
 import os
 import socket
 import datetime
 from compact import unhandledException
 
-mfosVer = "2026.12.21-py"
+mfosVer = "2026.12.22-py"
 sections = ["core", "fsutils", "devtools"]
 helpdir = f"{os.getcwd()}/docs"
 user = os.getlogin()
