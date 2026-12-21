@@ -25,9 +25,8 @@ def cd(directory):
         print("Current working directory:", os.getcwd())
 
 def list():
-    print("Current working directory:", os.getcwd())
-    print("")
-    print(os.listdir(os.getcwd()))
+    for path in os.listdir(os.getcwd()):
+        print(path)
 
 def rm(rm):
     try:

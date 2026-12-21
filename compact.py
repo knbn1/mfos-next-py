@@ -11,3 +11,6 @@ def noPermission():
 
 def invalidPath(object):
     print(f"Path '{object}' invalid!")
+
+def interrupt(command):
+    print(f"\n\n[kernel] ERROR: force-terminated current process '{command}'")

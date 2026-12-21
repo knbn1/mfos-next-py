@@ -33,7 +33,7 @@ def about():
     print("Hostname:", hostname)
     print("Environment:", hostOS)
     print("Processors:", os.cpu_count())
-    print("\nLogged in as", user)
+    print("Logged in as", user)
 
 def clock():
     print(datetime.datetime.now())
@@ -42,11 +42,13 @@ def clear():
     # thank you stack overflow
     os.system('cls' if os.name == 'nt' else 'clear')
 
+def hostcmd(*command):
+    print("To return to MicroflashOS press Ctrl+C\n")
+    command = " ".join(command)
+    os.system(command)
+    print("\nWelcome back to MicroflashOS!")
+
 def shutdown():
-    print("Shutting down...")
+    print("Shutting down...\n")
     exit()
 
-def hostcmd(command):
-    args = input("Arguments to pass: ")
-    print("\nTo return to MicroflashOS either Ctrl+C or type 'exit'\n")
-    os.system(f"cmd {command} {args}" if os.name == 'nt' else f"sh -c '{command} {args}'")

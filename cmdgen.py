@@ -22,10 +22,10 @@ commands = {
     # core sysmodule
     "about": core.about,
     "clock": core.clock,
-    "shutdown": core.shutdown,
     "help": core.help,
     "clear": core.clear,
     "hostcmd": core.hostcmd,
+    "shutdown": core.shutdown,
     # fsutils sysmodule
     "list": fsutils.list,
     "rm": fsutils.rm,

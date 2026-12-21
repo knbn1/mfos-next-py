@@ -4,5 +4,5 @@ help: Show this help screen
 about: Show some system information
 clock: Get current date and time
 clear: Clear console output
-hostcmd [program]: Run a program with the host shell
-shutdown: Power off
+hostcmd [program] [arguments]: Run a program with the host's shell
+shutdown: Power off system

@@ -13,6 +13,8 @@ import sys
 from socket import gethostname
 from importlib import import_module
 from pickle import load
+from compact import unhandledException
+from compact import interrupt
 
 # set variables
 
@@ -70,25 +72,33 @@ print("[kernel] INFO: boot process completed")
 print("\nWelcome to MicroflashOS Next - Ported to Python!\n")
 print("Available commands:", len(commands))
 print("Modules loaded:", len(mfos_modules))
+print("\nCtrl + C any time to terminate the current process.")
 
-# command parser
+# command parser (apologies for the indents...)
 
-while True:
-    user_input = input(f"\n{os.getlogin()}@{gethostname()}: ")
-    if user_input == "":
-        print("\nInvalid command.")
-    else:
-        cmdline = user_input.split(' ')
-        command = cmdline[0]
-        args = cmdline[1:]
-        print("") # empty line
-        if command in commands:
-            try:
-                commands[command](*args)
-            except TypeError as error:
-                print("A TypeError exception has occured.\nMaybe you haven't specified an argument?\n")
-                print(error)
-            except Exception as error:
-                compact.unhandledException(f"Could not execute command {command}!", error)
+try:
+    while True:
+        user_input = input(f"\n{os.getlogin()}@{gethostname()}: ")
+        if user_input == "":
+            print("\nInvalid command.")
         else:
-            print("Invalid command.")
+            cmdline = user_input.split(' ')
+            command = cmdline[0]
+            args = cmdline[1:]
+            print("") # empty line
+            if command in commands:
+                try:
+                    commands[command](*args)
+                except TypeError as error:
+                    print("A TypeError exception has occured.\nMaybe you haven't specified an argument?\n")
+                    print(error)
+               # except Exception as error:
+               #     unhandledException(f"Could not execute command {command}!", error)
+                except KeyboardInterrupt:
+                    interrupt(command)
+            else:
+                print("Invalid command.")
+# makes the force exit with ctrl+c look a bit better
+except KeyboardInterrupt:
+    print("\n\n[kernel] INFO: forcefully shutting down...\n")
+    exit()
