@@ -6,11 +6,17 @@ def unhandledException(message, error):
     print(error)
     print("\nPlease open an issue at https://github.com/knbn1/mfos-next-py")
 
-def noPermission():
-    print("You do not have read-write privileges!")
+def noPermission(path):
+    print(f"You do not have read-write privileges to '{path}'!\nOperation failed.")
 
 def invalidPath(object):
     print(f"Path '{object}' invalid!")
 
 def interrupt(command):
-    print(f"\n\n[kernel] ERROR: force-terminated current process '{command}'")
+    print(f"\n\n[kernel] ERROR: force-terminated process '{command}'")
+
+def forceshutdown(process, error):
+    print(f"\n[kernel] PANIC: unexpected error during execution of '{process}'")
+    print(f"[kernel] PANIC: reported error: {error}")
+    print(f"[kernel] PANIC: forcibly shutting down to prevent further collateral damage...")
+    exit()

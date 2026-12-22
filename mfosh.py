@@ -1,8 +1,9 @@
-# mfos-next-py shell
+# mfos-next-py shell (mfosh)
 
 import os
 from socket import gethostname
 from pickle import load
+from compact import forceshutdown
 
 mfosVer = "2026.12.22-py"
 cmdlist = "commands.txt"
@@ -28,11 +29,11 @@ def mfosh():
         with open(f"{homedir}/{cmdlist}", "rb") as file:
             commands = load(file)
     except FileNotFoundError:
-        print(f"[mfosh] ERROR: could not find command list '{cmdlist}'")
-        exit()
+        print(f"\n[mfosh] ERROR: could not find command list '{cmdlist}'")
+        forceshutdown("mfosh", "command list not found")
     except Exception as error:
-        print(f"[mfosh] ERROR: failed to load command list '{cmdlist}': {error}")
-        exit()
+        print(f"\n[mfosh] ERROR: failed to load command list '{cmdlist}': {error}")
+        forceshutdown("mfosh", error)
     print(f"\n┌─[{os.getlogin()}@{gethostname()}] - [{os.getcwd()}]")
     user_input = input(f"└─[mfosh {mfosVer}] ")
     if user_input == "":

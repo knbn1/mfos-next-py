@@ -37,9 +37,11 @@ for mod in mfos_modules:
         globals()[mod] = import_module(mod)
     except FileNotFoundError:
         print(f"[kmodsinit] ERROR: could not find sysmodule {mod}")
+        print(f"[kernel] PANIC: module dependency unsatisfied!")
         exit()
     except Exception as error:
         print(f"[kmodsinit] ERROR: failed to load sysmodule {mod}: {error}")
+        print(f"[kernel] PANIC: module dependency unsatisfied!")
         exit()
     else:
         print("[kmodsinit] INFO: loaded sysmodule", mod)
@@ -51,7 +53,7 @@ try:
     mfosh.motd(motd)
 except Exception as error:
     print(f"[mfosh] ERROR: failed to load motd '{motd}': {error}")
-    exit()
+    forceshutdown("mfosh", error)
 
 # load the mfosh shell
 try:
@@ -61,3 +63,6 @@ try:
 except KeyboardInterrupt:
     print("\n\n[kernel] INFO: forcefully shutting down\n")
     exit()
+except Exception as error:
+    print(f"[mfosh] ERROR: failed to load command line: {error}")
+    forceshutdown("mfosh", error)

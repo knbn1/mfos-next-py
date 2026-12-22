@@ -5,6 +5,7 @@ import shutil
 from compact import unhandledException
 from compact import noPermission
 from compact import invalidPath
+from compact import forceshutdown
 
 homedir = os.getcwd()
 
@@ -34,7 +35,7 @@ def rm(rm):
     except FileNotFoundError:
         invalidPath(rm)
     except PermissionError:
-        noPermission()
+        noPermission(rm)
     # this part runs when the target a directory
     except IsADirectoryError:
         try:
@@ -42,7 +43,7 @@ def rm(rm):
         except FileNotFoundError:
             invalidPath(rm)
         except PermissionError:
-            noPermission()
+            noPermission(rm)
         except Exception as error:
             unhandledException(f"Failed to delete path '{rm}'!", error)
         else:
@@ -59,7 +60,7 @@ def mkdir(mkdirs):
         try:
             os.makedirs(mkdirs)
         except PermissionError:
-            noPermission()
+            noPermission(os.getcwd())
         except Exception as error:
             unhandledException(f"Failed to create path '{mkdirs}'!", error)
         else:
@@ -71,8 +72,12 @@ def home():
     except FileNotFoundError:
         print("Home directory does not exist!")
         print("Seriously though, what have you done?!")
+        forceshutdown("fsutils", f"home directory '{homedir}' does not exist")
+    except PermissionError:
+        noPermission(homedir)
     except Exception as error:
         unhandledException(f"Failed to change current working directory to home directory!", error)
+        forceshutdown("fsutils", error)
     else:
         print("Back to home directory:\n")
         print(os.getcwd())
@@ -87,7 +92,7 @@ def rename(oldname, newname):
     except FileNotFoundError:
         invalidPath(oldname)
     except PermissionError:
-        noPermission()
+        noPermission(oldname)
     except Exception as error:
         unhandledException(f"Failed to rename '{oldname}'!", error)
     else:
@@ -103,14 +108,14 @@ def copy(type, source, destination):
             try:
                 shutil.copytree(source, destination, symlinks=False)
             except PermissionError:
-                noPermission()
+                noPermission(destination)
             else:
                 print(f"Copied directory '{source}' to '{destination}'")
         elif type == "file":
             try:
                 shutil.copy(source, destination, follow_symlinks=False)
             except PermissionError:
-                noPermission()
+                noPermission(destination)
             else:
                 print(f"Copied file '{source}' to '{destination}'")
         else:
@@ -120,7 +125,7 @@ def extract(file, destination):
     try:
         shutil.unpack_archive(file, destination)
     except PermissionError:
-        noPermission()
+        noPermission(destination)
     except FileNotFoundError:
         invalidPath(file)
     except shutil.ReadError:
