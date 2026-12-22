@@ -25,10 +25,12 @@ Also I've started to take Python classes at school and this sounds like a good p
 - Simplified command generation with `cmdgen.py`, accessible via `gencmd [output]`
 - MicroflashOS Protector now has an improved authorization mechanism, you need to answer a math question now
 - Better handling of termination via Python's `KeyboardInterrupt`
+- Better command processing with the new MicroflashOS Shell (`mfosh.py`)
 
 ### What has been ported:
 
-- Most of the kernel (all of `cmd.mcm`'s functions are now integrated into `kernel.py`) 
+- Most of the kernel (`kernel.py`) 
+- Command processor (`cmd.mcm` as `mfosh.py`)
 - Message Of The Day functionality (create `motd.txt` with text of your choice in the same directory as the Python scripts)
 - Core utilities (`core.mcm`) as `core.py`, this includes commands such as `about`, `clock` and `shutdown`
 - File management tools (`fsutils.mcm`) as `fsutils.py`, things like `mkdir`, `rmdir`, `cd`
