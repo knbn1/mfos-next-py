@@ -17,6 +17,7 @@ from compact import interrupt
 mfosVer = "2026.12.22-py"
 mfos_modules = ["core", "fsutils", "devtools", "compact", "proctector", "mfosh"]
 cmdlist = "commands.txt"
+motd = "motd.txt"
 
 print("[bootloader] INFO: kernel filename:", sys.argv[0])
 print("[bootloader] INFO: running on platform:", name)
@@ -30,7 +31,7 @@ print(f"[kernel] INFO: hello world, my version is {mfosVer}")
 # load modules
 
 print("[kernel] INFO: begin boot process stage 1")
-print(f"[kmodsinit] INFO: loading {len(mfos_modules)} modules...")
+print(f"[kmodsinit] INFO: loading {len(mfos_modules)} sysmodules...")
 for mod in mfos_modules:
     try:
         globals()[mod] = import_module(mod)
@@ -52,15 +53,12 @@ you can generate a command list file with the included cmdgen.py
 
 print("[kernel] INFO: boot process completed")
 
-# you can save an motd to motd.txt
-
+# load motd
 try:
-    with open("motd.txt", "r") as file:
-        print("[kcmdinit] INFO: found motd.txt file, displaying...\n")
-        print(file.read().rstrip())
-except FileNotFoundError:
-    print("\nWelcome to MicroflashOS Next - Ported to Python!")
-    print("Ctrl + C any time to terminate the current process.")
+    mfosh.motd(motd)
+except Exception as error:
+    print(f"[mfosh] ERROR: failed to load motd '{motd}': {error}")
+    exit()
 
 # load the mfosh shell
 try:

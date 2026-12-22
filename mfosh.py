@@ -8,6 +8,15 @@ mfosVer = "2026.12.22-py"
 cmdlist = "commands.txt"
 homedir = os.getcwd()
 
+def motd(motd):
+    try:
+        with open(motd, "r") as file:
+            print("[mfosh] INFO: found motd.txt file, displaying...\n")
+            print(file.read().rstrip())
+    except FileNotFoundError:
+        print("\nWelcome to MicroflashOS Next - Ported to Python!")
+        print("Ctrl + C any time to terminate the current process.")
+
 def mfosh():
     try:
         with open(f"{homedir}/{cmdlist}", "rb") as file:
