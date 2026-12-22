@@ -2,14 +2,14 @@
 
 import devtools
 import os
-from proctector import auth
+from proctector import proctector
 
 def tryauth():
     print("Triggering authentication process...")
     try:
         if os.path.exists("auth.yes"):
             os.remove("auth.yes")
-        auth()
+        proctector()
         if os.path.exists("auth.yes"):
             print("Authentication successful.")
             os.remove("auth.yes")
@@ -26,7 +26,7 @@ def gencmd(output):
             from cmdgen import gencmd
             if os.path.exists("auth.yes"):
                 os.remove("auth.yes")
-            auth()
+            proctector()
             if os.path.exists("auth.yes"):
                 gencmd(output)
                 os.remove("auth.yes")

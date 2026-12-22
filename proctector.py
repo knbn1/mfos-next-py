@@ -3,7 +3,7 @@
 from random import randrange
 import datetime
 
-def auth():
+def proctector():
     a, b = randrange(1, 10, 1), randrange(1, 10, 1)
     try:
         ans = int(input(f"\nSolve the equation to authenticate: {a} + {b} = "))

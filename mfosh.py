@@ -19,7 +19,7 @@ def motd(motd):
         print("\nWelcome to MicroflashOS Next - Ported to Python!")
         print("Ctrl + C any time to terminate the current process.")
 
-def mfosh():
+def prompt():
     ''''
     gets command list from a file with pickle
     you can define the filename by setting the cmdlist variable, by default it is commands.txt

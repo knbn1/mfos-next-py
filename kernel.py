@@ -30,17 +30,25 @@ print(f"[kernel] INFO: hello world, my version is {mfosVer}")
 
 print("[kernel] INFO: begin boot process stage 1")
 print(f"[kmodsinit] INFO: loading {len(mfos_modules)} sysmodules...")
+
+# define module load error
+def loadModFail():
+    print(f"[kernel] PANIC: one or more sysmodule dependencies unsatisfied!")
+    print(f"[kernel] PANIC: force shutting down system...")
+    exit()
+
 for mod in mfos_modules:
     try:
         globals()[mod] = import_module(mod)
     except FileNotFoundError:
-        print(f"[kmodsinit] ERROR: could not find sysmodule {mod}")
-        print(f"[kernel] PANIC: module dependency unsatisfied!")
-        exit()
+        print(f"[kmodsinit] ERROR: could not find sysmodule '{mod}'")
+        loadModFail()
+    except ModuleNotFoundError:
+        print(f"[kmodinit] ERROR: a dependency of sysmodule '{mod}' could not be met!")
+        loadModFail()
     except Exception as error:
-        print(f"[kmodsinit] ERROR: failed to load sysmodule {mod}: {error}")
-        print(f"[kernel] PANIC: module dependency unsatisfied!")
-        exit()
+        print(f"[kmodsinit] ERROR: failed to load sysmodule '{mod}': {error}")
+        loadModFail()
     else:
         print("[kmodsinit] INFO: loaded sysmodule", mod)
 
@@ -56,7 +64,7 @@ except Exception as error:
 # load the mfosh shell
 try:
     while True:
-        mfosh.mfosh()
+        mfosh.prompt()
 # makes the force exit with ctrl+c look a bit better
 except KeyboardInterrupt:
     print("\n\n[kernel] INFO: forcefully shutting down\n")
