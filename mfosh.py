@@ -18,6 +18,12 @@ def motd(motd):
         print("Ctrl + C any time to terminate the current process.")
 
 def mfosh():
+    ''''
+    gets command list from a file with pickle
+    you can define the filename by setting the cmdlist variable, by default it is commands.txt
+    todo: replace with json encoding for human readable data
+    you can generate a command list file with the included cmdgen.py
+    '''
     try:
         with open(f"{homedir}/{cmdlist}", "rb") as file:
             commands = load(file)

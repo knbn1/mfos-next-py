@@ -44,13 +44,6 @@ for mod in mfos_modules:
     else:
         print("[kmodsinit] INFO: loaded sysmodule", mod)
 
-''''
-get command list from a file with pickle
-you can define the filename by setting the cmdlist variable, by default it is commands.txt
-todo: replace with json encoding for human readable data
-you can generate a command list file with the included cmdgen.py
-'''
-
 print("[kernel] INFO: boot process completed")
 
 # load motd
