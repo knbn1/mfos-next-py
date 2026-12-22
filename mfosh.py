@@ -6,10 +6,11 @@ from pickle import load
 
 mfosVer = "2026.12.22-py"
 cmdlist = "commands.txt"
+homedir = os.getcwd()
 
 def mfosh():
     try:
-        with open(cmdlist, "rb") as file:
+        with open(f"{homedir}/{cmdlist}", "rb") as file:
             commands = load(file)
     except FileNotFoundError:
         print(f"[mfosh] ERROR: could not find command list '{cmdlist}'")
