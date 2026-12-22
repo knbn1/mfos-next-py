@@ -4,6 +4,7 @@ import os
 from socket import gethostname
 from pickle import load
 from compact import forceshutdown
+from compact import interrupt
 
 mfosVer = "2026.12.22-py"
 cmdlist = "commands.txt"

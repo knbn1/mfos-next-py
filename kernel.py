@@ -9,8 +9,6 @@ original mfos-next: https://github.com/knbn1/mfos-next
 from os import name
 import sys
 from importlib import import_module
-from compact import unhandledException
-from compact import interrupt
 
 # set variables
 
@@ -53,7 +51,7 @@ try:
     mfosh.motd(motd)
 except Exception as error:
     print(f"[mfosh] ERROR: failed to load motd '{motd}': {error}")
-    forceshutdown("mfosh", error)
+    compact.forceshutdown("mfosh", error)
 
 # load the mfosh shell
 try:
@@ -65,4 +63,4 @@ except KeyboardInterrupt:
     exit()
 except Exception as error:
     print(f"[mfosh] ERROR: failed to load command line: {error}")
-    forceshutdown("mfosh", error)
+    compact.forceshutdown("mfosh", error)
