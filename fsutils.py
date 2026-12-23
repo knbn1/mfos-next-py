@@ -70,8 +70,8 @@ def home():
     try:
         os.chdir(homedir)
     except FileNotFoundError:
-        print("Home directory does not exist!")
-        print("Seriously though, what have you done?!")
+        print("Home directory does not exist!\n"
+              "Seriously though, what have you done?!")
         forceshutdown("fsutils", f"home directory '{homedir}' does not exist")
     except PermissionError:
         noPermission(homedir)
@@ -129,7 +129,7 @@ def extract(file, destination):
     except FileNotFoundError:
         invalidPath(file)
     except shutil.ReadError:
-        print("Could not read archive! Is it in the correct .zip format?")
+        print("Could not read archive! Is it in the correct (.zip) format?")
     except Exception as error:
         unhandledException(f"Failed to extract '{file}' to '{destination}'!", error)
     else:

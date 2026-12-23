@@ -1,6 +1,6 @@
 # Welcome to MicroflashOS Next! Now in Python!
 
-A port of [MicroflashOS Next](https://github.com/knbn1/mfos-next) to Python.
+A port of [MicroflashOS Next](https://github.com/knbn1/mfos-next) to Python, with many enhancements and improvements along the way.
 
 > [!TIP]
 > Microflash Operating System Next (MicroflashOS Next or mfos-next) is a "fantasy operating system".
@@ -22,10 +22,16 @@ Also I've started to take Python classes at school and this sounds like a good p
 ### Additions to the Python port
 
 - Several commands in `fsutils`: `extract`, `pwd`
-- Simplified command generation with `cmdgen.py`, accessible via `gencmd [output]`
-- MicroflashOS Protector now has an improved authorization mechanism, you need to answer a math question now
+- Several commands in `devtools`: `tryauth`, `gencmd`, `panic`
+- Several functions in `compact.py`: `noPermission(path)`, `invalidPath(object)`, `interrupt(command)`,`forceshutdown(process, error)`
+- Simplified command generation with `cmdgen.py`
+- MicroflashOS Protector now has an improved authorization mechanism, you now need to answer a small math question
 - Better handling of termination via Python's `KeyboardInterrupt`
 - Better command processing with the new MicroflashOS Shell (`mfosh.py`)
+- `PANIC` error level
+- Instead of one `echo` command for both text and files, it's now split into `cat` (for text files) and `echo` (for text in console)
+- `mfosh` style based on [oh-my-zsh](https://ohmyz.sh/)'s `duellj` theme
+- `hostcmd` compatibility layer (inbuilt, supersedes `winflash` from [mfos-next-packages](https://github.com/knbn1/mfos-next-packages)) can execute both Windows and *nix programs from MicroflashOS
 
 ### What has been ported:
 
@@ -38,6 +44,7 @@ Also I've started to take Python classes at school and this sounds like a good p
 - Loading help sections with `help` (included inside `core.py`)
 - Developer tools (`devtools.mcm`) as `devtools.py` although its purpose is drastically different now. 
 - MicroflashOS Consolidations (`compact.mcm`) as `compact.py`
+- A good portion of variable names have been preserved.
 
 ### To-do (priority sorted from highest to lowest):
 
