@@ -12,15 +12,15 @@ from importlib import import_module
 
 # set variables
 
-mfosVer = "2026.12.22-py"
-mfos_modules = ["core", "fsutils", "devtools", "compact", "proctector", "mfosh"]
+mfosVer = "2026.12.23-py"
+sysModDeps = ["core", "fsutils", "devtools", "compact", "proctector", "mfosh"]
 cmdlist = "commands.txt"
 motd = "motd.txt"
 
-print("[bootloader] INFO: kernel filename:", sys.argv[0])
-print("[bootloader] INFO: running on platform:", name)
-print("[bootloader] INFO: python version:", sys.version)
-print("[bootloader] INFO: loading bundled kernel into memory...")
+print(f"[bootloader] INFO: kernel filename: {sys.argv[0]}\n"
+      f"[bootloader] INFO: running on platform: {name}\n"
+      f"[bootloader] INFO: python version: {sys.version}\n"
+       "[bootloader] INFO: loading bundled kernel into memory...")
 
 # print version
 
@@ -28,29 +28,30 @@ print(f"[kernel] INFO: hello world, my version is {mfosVer}")
 
 # load modules
 
-print("[kernel] INFO: begin boot process stage 1")
-print(f"[kmodsinit] INFO: loading {len(mfos_modules)} sysmodules...")
+print("[kernel] INFO: begin boot process stage 1\n"
+      "[kmodsinit] INFO: loading sysmodules...")
 
 # define module load error
 def loadModFail():
-    print(f"[kernel] PANIC: one or more sysmodule dependencies unsatisfied!")
-    print(f"[kernel] PANIC: force shutting down system...")
+    print("[kernel] PANIC: one or more sysmodule dependencies unsatisfied!\n"
+          "[kernel] PANIC: force shutting down system...")
     exit()
 
-for mod in mfos_modules:
+for module in sysModDeps:
     try:
-        globals()[mod] = import_module(mod)
+        globals()[module] = import_module(module)
+        print("[kmodsinit] INFO: loaded sysmodule", module)
     except FileNotFoundError:
-        print(f"[kmodsinit] ERROR: could not find sysmodule '{mod}'")
+        print(f"[kmodsinit] ERROR: could not find sysmodule '{module}'")
         loadModFail()
     except ModuleNotFoundError:
-        print(f"[kmodinit] ERROR: a dependency of sysmodule '{mod}' could not be met!")
+        print(f"[kmodinit] ERROR: a dependency of sysmodule '{module}' could not be met!")
         loadModFail()
     except Exception as error:
-        print(f"[kmodsinit] ERROR: failed to load sysmodule '{mod}': {error}")
+        print(f"[kmodsinit] ERROR: failed to load sysmodule '{module}': {error}")
         loadModFail()
-    else:
-        print("[kmodsinit] INFO: loaded sysmodule", mod)
+
+print(f"[kmodsinit] INFO: loaded {len(sysModDeps)} sysmodules")
 
 print("[kernel] INFO: boot process completed")
 

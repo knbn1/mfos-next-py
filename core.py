@@ -1,21 +1,19 @@
 # mfos-next-py core utilities sysmodule
 
 import os
-import socket
 import datetime
+from socket import gethostname
 from compact import unhandledException
 
-mfosVer = "2026.12.22-py"
+mfosVer = "2026.12.23-py"
 sections = ["core", "fsutils", "devtools"]
 helpdir = f"{os.getcwd()}/docs"
-user = os.getlogin()
-hostOS = os.name
-hostname = socket.gethostname()
 
 def help():
     count_section = 0
     if not os.path.exists(helpdir):
-        print("Help section directory does not exist!\nPlease make sure you have extracted all files.")
+        print("Help section directory does not exist!\n"
+              "Please make sure you have extracted all files.")
     else:
         for section in sections:
             try:
@@ -29,14 +27,30 @@ def help():
         print(f"Loaded {count_section} help sections")
 
 def about():
-    print("MicroflashOS version:", mfosVer)
-    print("Hostname:", hostname)
-    print("Environment:", hostOS)
-    print("Processors:", os.cpu_count())
-    print("Logged in as", user)
+    print(f"MicroflashOS version: {mfosVer}\n"
+          f"Hostname: {gethostname()}\n"
+          f"Environment: {os.name}\n"
+          f"Processors: {os.cpu_count()}\n"
+          f"Logged in as {os.getlogin()}")
 
 def clock():
     print(datetime.datetime.now())
+
+def cat(target):
+    try:
+        with open(target, "r") as file:
+            print(file.read())
+    except FileNotFoundError:
+        print(f"Could not find text file '{target}'!")
+    except Exception as error:
+        unhandledException(f"Could not load text file '{target}'", error)
+
+def echo(*text):
+    try:
+        text = " ".join(text)
+        print(text)
+    except Exception as error:
+        unhandledException(f"Could not print text '{text}'!", error)
 
 def clear():
     # thank you stack overflow

@@ -3,6 +3,8 @@ System Utilities:
 help: Show this help screen
 about: Show some system information
 clock: Get current date and time
+cat [file]: Print contents of a text file
+echo [text]: Print text to the screen
 clear: Clear console output
 hostcmd [program] [arguments]: Run a program with the host's shell
 shutdown: Power off system

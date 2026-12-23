@@ -16,7 +16,7 @@ def interrupt(command):
     print(f"\n\n[kernel] ERROR: force-terminated process '{command}'")
 
 def forceshutdown(process, error):
-    print(f"\n[kernel] PANIC: unexpected error during execution of '{process}'")
-    print(f"[kernel] PANIC: reported error: {error}")
-    print(f"[kernel] PANIC: forcibly shutting down to prevent further collateral damage...")
+    print(f"\n[kernel] PANIC: unexpected error during execution of '{process}'\n"
+          f"[kernel] PANIC: reported error: {error}\n"
+          "[kernel] PANIC: forcibly shutting down to prevent further collateral damage...")
     exit()

@@ -6,7 +6,7 @@ from pickle import load
 from compact import forceshutdown
 from compact import interrupt
 
-mfosVer = "2026.12.22-py"
+mfosVer = "2026.12.23-py"
 cmdlist = "commands.txt"
 homedir = os.getcwd()
 
@@ -16,8 +16,8 @@ def motd(motd):
             print("[mfosh] INFO: found motd.txt file, displaying...\n")
             print(file.read().rstrip())
     except FileNotFoundError:
-        print("\nWelcome to MicroflashOS Next - Ported to Python!")
-        print("Ctrl + C any time to terminate the current process.")
+        print("\nWelcome to MicroflashOS Next - Ported to Python!\n"
+              "Ctrl + C at any time to terminate the current process.")
 
 def prompt():
     ''''
@@ -48,7 +48,8 @@ def prompt():
             try:
                 commands[command](*args)
             except TypeError as error:
-                print("A TypeError exception has occured.\nMaybe you haven't specified an argument?\n")
+                print("A TypeError exception has occurred.\n"
+                      "Maybe you haven't specified proper arguments?\n")
                 print(error)
             except Exception as error:
                 unhandledException(f"Could not execute command {command}!", error)

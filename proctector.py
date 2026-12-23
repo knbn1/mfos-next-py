@@ -8,12 +8,13 @@ def proctector():
     try:
         ans = int(input(f"\nSolve the equation to authenticate: {a} + {b} = "))
     except ValueError:
-        print("\nInvalid input.")
-        print("\nCouldn't authenticate, operation was cancelled.")
+        print("\nInvalid input.\n"
+              "\nCouldn't authenticate, operation was cancelled.")
     else:
         if ans == a + b:
             print("\nAuthenticated!\n")
             with open ("auth.yes", "w") as key:
                 print(f"Authentication time: {datetime.datetime.now()}", file=key)
         else:
-            print("\nIncorrect answer!\nCould not authenticate, operation cancelled.\n")
+            print("\nIncorrect answer!\n"
+                  "\nCould not authenticate, operation cancelled.\n")
