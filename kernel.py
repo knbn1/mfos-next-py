@@ -10,21 +10,33 @@ from os import name
 import sys
 from importlib import import_module
 
+# get version from version.txt
+
+with open("version.txt") as verfile:
+    mfosVer =  verfile.readline().strip("\n")
+
 # set variables
 
-mfosVer = "2026.12.23-py"
 sysModDeps = ["core", "fsutils", "devtools", "compact", "proctector", "mfosh"]
 cmdlist = "commands.txt"
 motd = "motd.txt"
+kernelVer = "2026.12.28-py"
 
 print(f"[bootloader] INFO: kernel filename: {sys.argv[0]}\n"
       f"[bootloader] INFO: running on platform: {name}\n"
       f"[bootloader] INFO: python version: {sys.version}\n"
        "[bootloader] INFO: loading bundled kernel into memory...")
+      f"[kernel] INFO: hello world, my version is {mfosVer}")
 
 # print version
 
-print(f"[kernel] INFO: hello world, my version is {mfosVer}")
+if mfosVer == kernelVer:
+    print("[kernel] INFO: version string valid!\n"
+else:
+    print("[kernel] PANIC: version mismatch!\n"
+         f"[kernel] PANIC: expected {kernelVer} but got {mfosVer} instead!\n"
+          "[kernel] PANIC: force shutting down system...")
+    exit()
 
 # load modules
 
@@ -37,19 +49,19 @@ def loadModFail():
           "[kernel] PANIC: force shutting down system...")
     exit()
 
-for module in sysModDeps:
+for sysmodule in sysModDeps:
     try:
-        globals()[module] = import_module(module)
-        print("[kmodsinit] INFO: loaded sysmodule", module)
+        globals()[sysmodule] = import_module(sysmodule)
+        print("[kmodsinit] INFO: loaded sysmodule", sysmodule)
     except FileNotFoundError:
-        print(f"[kmodsinit] ERROR: could not find sysmodule '{module}'")
+        print(f"[kmodsinit] ERROR: could not find sysmodule '{sysmodule}'")
         loadModFail()
     except ModuleNotFoundError:
-        print(f"[kmodinit] ERROR: a dependency of sysmodule '{module}' could not be met!")
+        print(f"[kmodinit] ERROR: a dependency of sysmodule '{sysmodule}' could not be met!")
         loadModFail()
-    except Exception as error:
-        print(f"[kmodsinit] ERROR: failed to load sysmodule '{module}': {error}")
-        loadModFail()
+  #  except Exception as error:
+   #     print(f"[kmodsinit] ERROR: failed to load sysmodule '{sysmodule}': {error}")
+    #    loadModFail()
 
 print(f"[kmodsinit] INFO: loaded {len(sysModDeps)} sysmodules")
 

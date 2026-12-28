@@ -5,7 +5,11 @@ import datetime
 from socket import gethostname
 from compact import unhandledException
 
-mfosVer = "2026.12.23-py"
+# get version from version.txt
+
+with open("version.txt") as verfile:
+    mfosVer =  verfile.readline().strip("\n")
+
 sections = ["core", "fsutils", "devtools"]
 helpdir = f"{os.getcwd()}/docs"
 

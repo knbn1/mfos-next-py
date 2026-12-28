@@ -5,8 +5,14 @@ from socket import gethostname
 from pickle import load
 from compact import forceshutdown
 from compact import interrupt
+from compact import execrunner
+from compact import ExecutionError
 
-mfosVer = "2026.12.23-py"
+# get version from version.txt
+
+with open("version.txt") as verfile:
+    mfosVer =  verfile.readline().strip("\n")
+
 cmdlist = "commands.txt"
 homedir = os.getcwd()
 
@@ -43,17 +49,20 @@ def prompt():
         cmdline = user_input.split(' ')
         command = cmdline[0]
         args = cmdline[1:]
-        print("") # empty line
-        if command in commands:
-            try:
-                commands[command](*args)
-            except TypeError as error:
-                print("A TypeError exception has occurred.\n"
-                      "Maybe you haven't specified proper arguments?\n")
-                print(error)
-            except Exception as error:
-                unhandledException(f"Could not execute command {command}!", error)
-            except KeyboardInterrupt:
-                interrupt(command)
-        else:
-            print("Invalid command.")
+        try:
+            execrunner(command, args)
+        except ExecutionError:
+            print("") # empty line
+            if command in commands:
+                try:
+                    commands[command](*args)
+                except TypeError as error:
+                    print("A TypeError exception has occurred.\n"
+                        "Maybe you haven't specified proper arguments?\n")
+                    print(error)
+                except Exception as error:
+                    unhandledException(f"Could not execute command {command}!", error)
+                except KeyboardInterrupt:
+                    interrupt(command)
+            else:
+                print("Invalid command.")
