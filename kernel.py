@@ -25,13 +25,13 @@ kernelVer = "2026.12.28-py"
 print(f"[bootloader] INFO: kernel filename: {sys.argv[0]}\n"
       f"[bootloader] INFO: running on platform: {name}\n"
       f"[bootloader] INFO: python version: {sys.version}\n"
-       "[bootloader] INFO: loading bundled kernel into memory...")
+       "[bootloader] INFO: loading bundled kernel into memory..."
       f"[kernel] INFO: hello world, my version is {mfosVer}")
 
 # print version
 
 if mfosVer == kernelVer:
-    print("[kernel] INFO: version string valid!\n"
+    print("[kernel] INFO: version string valid!")
 else:
     print("[kernel] PANIC: version mismatch!\n"
          f"[kernel] PANIC: expected {kernelVer} but got {mfosVer} instead!\n"
